@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Calculate the cost of every ingredient, your total recipe cost and cost per serving using your own grocery prices.">
+<meta name="description" content="Calculate ingredient costs, total recipe cost, and cost per serving. Enter your package prices and recipe amounts, then choose USD, EUR, GBP, or another currency.">
 <meta name="theme-color" content="#f5f3ec">
-<title>Recipe Cost Calculator | Pantry Ledger</title>
+<title>Free Recipe Cost Calculator &ndash; Cost per Serving | Pantry Ledger</title>
+<link rel="canonical" href="https://recipecostcalculator.de/">
 <style>
 :root{color-scheme:light;--paper:#f5f3ec;--white:#fffefa;--ink:#232c24;--deep:#203a2c;--green:#385846;--muted:#555e54;--line:#dedfd5;--soft:#eef0e8;--lime:#e0eca1;--warn:#963b25;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #6a8b55;outline-offset:3px}button:disabled{opacity:.42;cursor:default}a{color:inherit}.wrap{width:min(1200px,calc(100% - 72px));margin:auto}.top{border-bottom:1px solid #dedfd3}.top .wrap{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.035em;font-size:1.15rem}.brand-icon{width:32px;height:32px;display:grid;place-content:center;border-radius:10px;background:var(--deep);color:var(--lime);font-size:1rem}.top a{font-size:.875rem;font-weight:650;text-decoration:none}.top a:hover{text-decoration:underline}
@@ -22,7 +23,7 @@
 <body>
 <header class="top"><div class="wrap"><span class="brand"><span class="brand-icon" aria-hidden="true">▤</span>Pantry Ledger</span><nav aria-label="Main navigation" style="display:flex;gap:16px"><a href="/pricing.html">Pricing</a><a href="#how-to">How it works</a></nav></div></header>
 <main class="wrap">
-<section class="intro"><h1>Recipe Cost Calculator</h1><p>Enter what you paid and how much you used. See the cost of each ingredient, the whole recipe, and every serving.</p></section>
+<section class="intro"><h1>Free Recipe Cost Calculator</h1><p>Enter each ingredient’s package price, package size, and the amount your recipe uses. See the cost of each ingredient, the whole recipe, and each serving in your selected currency.</p></section>
 <div class="layout">
 <section class="card" aria-labelledby="details-heading">
 <h2 id="details-heading">Recipe details</h2>
@@ -61,7 +62,7 @@
 <section class="breakdown"><h3>Largest ingredient costs</h3><p id="empty-breakdown">Add ingredient costs to see the breakdown.</p><ul id="breakdown"></ul></section>
 </aside>
 </div>
-<section class="guide" id="how-to"><h2>How recipe costing works</h2><p>Divide the amount used by the package size, then multiply by the package price. If 500 g of flour costs $2.00, the 125 g used in your recipe costs $0.50.</p>
+<section class="guide" id="how-to"><h2>How recipe costing works</h2><p>Divide the amount used by the package size, then multiply by the package price. If a 2 lb bag of flour costs $4.00, using 4 oz costs $0.50. If a 1 kg bag costs €2.40, using 250 g costs €0.60. Add all ingredient costs and divide by the number of servings to get the cost per serving.</p>
 <details><summary>Can I mix measurement units?</summary><p>Yes, within the same measurement type. Convert pounds to ounces or liters to milliliters automatically. For a recipe measured in cups and a package measured by weight, weigh your recipe amount and enter it in grams or ounces. Cups, spoons, and fluid ounces use US measures.</p></details>
 <details><summary>What does the total include?</summary><p>The total adds the ingredients you enter. To include packaging, add it as a separate row measured in items. Select the currency your prices are in. Changing currency updates how amounts are displayed. Prices stay as entered. Currency codes follow <a href="https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html" target="_blank" rel="noopener noreferrer">ISO 4217</a>. Your draft is saved in this browser when local storage is available.</p></details></section>
 </main>
