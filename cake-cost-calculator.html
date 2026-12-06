@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Work out the cost of a whole cake and each slice using your ingredient prices. Try a vanilla layer cake with buttercream, then enter your own quantities.">
+<meta name="theme-color" content="#f5f3ec">
+<title>Cake Cost Calculator &ndash; Cost per Cake and Slice | Pantry Ledger</title>
+<link rel="canonical" href="https://recipecostcalculator.de/cake-cost-calculator.html">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body data-calculator="cake">
+<header class="top"><div class="wrap"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">▤</span>Pantry Ledger</a><nav class="site-nav" aria-label="Main navigation"><a href="./cake-cost-calculator.html" aria-current="page">Cake calculator</a><a href="./how-to-calculate-cost-per-serving.html">Cost per serving</a><a href="./pricing.html">Pricing</a></nav></div></header>
+<main class="wrap">
+<section class="intro"><h1>Cake Cost Calculator</h1><p>Find out what a whole cake and each slice cost. Start with a vanilla layer cake with buttercream, then replace the amounts and package prices with your own.</p></section>
+<div class="layout">
+<section class="card" aria-labelledby="details-heading">
+<h2 id="details-heading">Cake details</h2>
+<div class="actions"><button class="button add" id="open-import" type="button" aria-haspopup="dialog">Paste recipe</button></div>
+<div class="details">
+<label class="field"><span>Cake name</span><input class="form-input" id="recipe" placeholder="e.g. Vanilla layer cake" maxlength="120"></label>
+<label class="field"><span>Slices</span><input class="form-input" type="number" id="servings" min="1" step="1" inputmode="numeric"></label>
+<div class="field currency-field" id="currency-field">
+<span id="currency-label">Currency</span>
+<button class="form-input currency-trigger" id="currency" type="button" aria-expanded="false" aria-controls="currency-panel" aria-labelledby="currency-label currency-value"><span id="currency-value"></span></button>
+<div class="currency-panel" id="currency-panel" hidden>
+<label class="sr" for="currency-search">Search currencies</label>
+<input class="form-input" type="search" id="currency-search" autocomplete="off" placeholder="Country, currency, or code">
+<div class="currency-results" id="currency-results"></div>
+<p class="sr" id="currency-status" role="status"></p>
+</div>
+</div>
+</div>
+<div class="group">
+<div class="group-top"><h2>Ingredients</h2><button class="button" id="example" type="button">Load vanilla cake example</button></div>
+<p class="note">Enter the full package size and price, then the amount the recipe uses.</p>
+<div class="column-head" aria-hidden="true"><span>Ingredient</span><span>Package size</span><span>Price</span><span>Amount used</span><span style="text-align:right">Cost</span><span></span></div>
+<div id="ingredients"></div>
+<div class="actions"><button class="button add" id="add" type="button">+ Add ingredient</button><button class="button quiet" id="clear" type="button">Clear cake</button></div>
+</div>
+</section>
+<aside class="results" aria-label="Cake costs">
+<section class="summary" aria-labelledby="summary-heading">
+<h2 id="summary-heading">Cost summary</h2>
+<div aria-live="polite" aria-atomic="true">
+<span class="summary-label">Cost per slice</span><strong class="figure" id="per-serving">—</strong>
+<div class="summary-line"><span>Total cake cost</span><strong id="total-cost">—</strong></div>
+<div class="summary-line"><span>Slices</span><strong id="serving-count">—</strong></div>
+<p id="status"></p>
+</div>
+</section>
+<section class="breakdown"><h3>Largest ingredient costs</h3><p id="empty-breakdown">Add ingredient costs to see the breakdown.</p><ul id="breakdown"></ul></section>
+</aside>
+</div>
+<section class="guide" id="how-to" aria-labelledby="cake-guide-heading">
+  <h2 id="cake-guide-heading">How to calculate the cost of a cake</h2>
+  <p>For each ingredient, divide the amount you use by the package size, then multiply by the package price. A 1 lb pack of butter costs $4.80 in the example. If you use 12 oz across the cake and frosting, the butter costs $3.60.</p>
+  <p class="formula"><strong>Cost per slice = total cake ingredient cost ÷ number of slices</strong></p>
+  <p>The vanilla layer cake example adds up to <strong>$8.70 for the full cake</strong> or <strong>$0.87 per slice</strong> when cut into 10 slices. Package prices are illustrative so you can see the math and replace them with what you pay.</p>
+  <details><summary>Which cake ingredients should I count?</summary><p>Include the batter, frosting, filling, toppings, and decorations that go on the finished cake. If the same ingredient appears in the batter and frosting, add the quantities together or enter two separate rows.</p></details>
+  <details><summary>How do I include boxes and labor?</summary><p>You can add a cake box or board as an item in the calculator. <a href="./pricing.html">Pantry Ledger Pro</a> has separate packaging and labor fields and calculates a suggested selling price from a target margin.</p></details>
+</section>
+<section class="related" aria-labelledby="related-heading">
+  <h2 id="related-heading">Calculate more recipe costs</h2>
+  <div class="related-grid">
+    <a href="./"><strong>Free Recipe Cost Calculator</strong><span>Start a new calculation for any meal or baked good.</span></a>
+    <a href="./how-to-calculate-cost-per-serving.html"><strong>How to Calculate Cost per Serving</strong><span>Learn the formula with a worked example.</span></a>
+  </div>
+</section>
+</main>
+<footer class="wrap" style="padding:22px 0 38px;border-top:1px solid #dedfd5"><nav aria-label="Site information" style="display:flex;flex-wrap:wrap;gap:12px 20px"><a href="/">Calculator</a><a href="/pricing.html">Pricing</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><button id="analytics-settings" type="button" aria-expanded="false" style="font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer">Analytics settings</button><a href="mailto:1605237148@qq.com">Support</a></nav></footer>
+<template id="ingredient-template">
+<div class="ingredient" role="group">
+<div class="name"><label><span class="mobile-label">Ingredient</span><input class="form-input" data-field="name" aria-label="Ingredient name" placeholder="e.g. Flour" maxlength="120"></label></div>
+<div><span class="mobile-label">Package size</span><div class="pair"><input class="form-input" data-field="size" type="number" min="0" step="any" inputmode="decimal" aria-label="Package quantity" placeholder="500"><select data-field="pack" aria-label="Package unit"></select></div></div>
+<div><span class="mobile-label">Price</span><input class="form-input" data-field="price" type="number" min="0" step="any" inputmode="decimal" aria-label="Package price" placeholder="0.00"></div>
+<div><span class="mobile-label">Amount used</span><div class="pair"><input class="form-input" data-field="used" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity used" placeholder="125"><select data-field="unit" aria-label="Recipe unit"></select></div></div>
+<div class="amount"><span class="mobile-label">Cost</span><span data-cost>—</span></div>
+<button class="remove" type="button" aria-label="Remove ingredient" title="Remove ingredient">×</button>
+<p class="issue" hidden></p>
+</div>
+</template>
+<dialog id="import-dialog" aria-labelledby="import-title">
+  <h2 id="import-title">Import a recipe</h2>
+  <p class="note" id="import-help">Paste the recipe name, servings, and ingredients. Put each ingredient on its own line. Add package sizes and prices after importing.</p>
+  <label class="field"><span>Recipe text</span><textarea class="form-input" id="import-text" maxlength="12000" aria-describedby="import-help" placeholder="Vanilla cake&#10;Serves 10&#10;Ingredients&#10;2 cups flour&#10;3 eggs&#10;1 cup milk"></textarea></label>
+  <div class="actions"><button class="button" id="preview-import" type="button">Preview ingredients</button></div>
+  <p id="import-preview" role="status"></p>
+  <ul id="import-items" aria-label="Ingredient preview"></ul>
+  <div class="actions">
+    <button class="button add" id="apply-import" type="button" disabled>Fill calculator</button>
+    <button class="button quiet" id="close-import" type="button">Cancel</button>
+  </div>
+</dialog>
+<script src="./calculator.js" defer></script>
+<script src="/analytics.js" defer></script></body>
+</html>
+
+
+
