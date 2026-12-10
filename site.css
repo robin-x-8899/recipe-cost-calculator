@@ -43,3 +43,7 @@ a.button.add:hover { background: var(--green); }
   .related-grid { grid-template-columns: 1fr; }
   .example-table th, .example-table td { padding-inline: 5px; }
 }
+
+.breadcrumbs {padding-top:22px;font-size:.9rem;line-height:1.7;color:var(--muted)}
+.table-scroll {overflow-x:auto}
+.article-wrap p {line-height:1.75}

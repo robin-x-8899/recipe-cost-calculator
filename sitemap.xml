@@ -1,15 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://recipecostcalculator.de/</loc>
-  </url>
-  <url>
-    <loc>https://recipecostcalculator.de/pricing.html</loc>
-  </url>
-  <url>
-    <loc>https://recipecostcalculator.de/cake-cost-calculator.html</loc>
-  </url>
-  <url>
-    <loc>https://recipecostcalculator.de/how-to-calculate-cost-per-serving.html</loc>
-  </url>
-</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://recipecostcalculator.de/</loc></url><url><loc>https://recipecostcalculator.de/recipe-costing-guide.html</loc></url><url><loc>https://recipecostcalculator.de/ingredient-cost.html</loc></url><url><loc>https://recipecostcalculator.de/how-to-calculate-cost-per-serving.html</loc></url><url><loc>https://recipecostcalculator.de/cake-cost-calculator.html</loc></url><url><loc>https://recipecostcalculator.de/cake-pricing-guide.html</loc></url><url><loc>https://recipecostcalculator.de/pricing.html</loc></url><url><loc>https://recipecostcalculator.de/privacy.html</loc></url><url><loc>https://recipecostcalculator.de/terms.html</loc></url></urlset>
